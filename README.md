@@ -68,9 +68,6 @@ Opal is a desktop application for people who spend real time inside PDFs: studen
 
 It gives you a ribbon interface, tabs, and four focused workspaces (**Reader**, **Organizer**, **Compare** and **Research**) without asking for an account, a subscription or an internet connection. It is built with Electron and plain HTML, CSS and JavaScript, with no frontend framework and no bundler.
 
-> [!NOTE]
-> **Project status:** version 1.0.0 is feature complete in source but still in pre-validation. The [release checklist](docs/RELEASE-CHECKLIST.md) has not been completed, so keep a copy of anything important.
-
 ---
 
 ## Features
