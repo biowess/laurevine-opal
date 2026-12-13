@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Laurevine Opal banner" width="80%" />
+  <img src="assets/banner.png" alt="Laurevine Opal banner" width="95%" />
 </p>
 
 <p align="center">
