@@ -1,0 +1,3 @@
+/* Splash window: one image, no chrome. Colour matches WINDOW_BACKGROUND.dark in shared/constants.js. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1C1410; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; pointer-events: none; }

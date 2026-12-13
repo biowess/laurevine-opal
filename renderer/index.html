@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Laurevine Opal</title>
+  <link rel="icon" href="assets/opal-mark.svg" type="image/svg+xml">
+  <script src="src/boot/theme-boot.js"></script>
+  <link rel="stylesheet" href="styles/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/shell.css">
+  <link rel="stylesheet" href="styles/reader.css">
+  <link rel="stylesheet" href="styles/workspaces.css">
+  <link rel="stylesheet" href="styles/pair-empty.css">
+  <link rel="stylesheet" href="styles/dialogs.css">
+  <link rel="stylesheet" href="styles/merge.css">
+  <link rel="stylesheet" href="styles/image-export.css">
+  <link rel="stylesheet" href="styles/color-picker.css">
+  <link rel="stylesheet" href="styles/about.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Title bar: content is rendered by app/titlebar.js -->
+    <header class="titlebar" id="titlebar" data-slot="titlebar"></header>
+
+    <!-- Ribbon bands: rendered by app/ribbon.js -->
+    <nav class="ribbon-tabs" id="ribbon-tabs" data-slot="ribbon-tabs" aria-label="Ribbon tabs"></nav>
+    <section class="ribbon" id="ribbon" data-slot="ribbon" aria-label="Ribbon"></section>
+
+    <!-- Document tab strip: rendered by app/doctabs.js -->
+    <div class="doc-tabs" id="doc-tabs" data-slot="doc-tabs" aria-label="Open documents"></div>
+
+    <main class="body" id="body">
+      <aside class="sidebar sidebar--left" id="sidebar-left" data-open="true" data-slot="sidebar-left" aria-label="Navigation panel">
+        <div class="sidebar__rail" id="rail-left"></div>
+        <div class="sidebar__panel" id="panel-left"></div>
+      </aside>
+      <div class="resizer" id="resizer-left" role="separator" aria-orientation="vertical" aria-label="Resize navigation panel"></div>
+
+      <section class="workspace" id="workspace" data-workspace="reader" data-slot="workspace" aria-label="Document workspace">
+        <div class="workspace__canvas" id="canvas">
+          <div class="empty-state welcome" id="empty-state"></div>
+        </div>
+      </section>
+
+      <div class="resizer" id="resizer-right" role="separator" aria-orientation="vertical" aria-label="Resize contextual panel"></div>
+      <aside class="sidebar sidebar--right" id="sidebar-right" data-open="true" data-slot="sidebar-right" aria-label="Contextual panel">
+        <div class="sidebar__rail" id="rail-right"></div>
+        <div class="sidebar__panel" id="panel-right"></div>
+      </aside>
+    </main>
+
+    <footer class="statusbar" id="statusbar" data-slot="statusbar"></footer>
+
+    <!-- File backstage layer: rendered by app/backstage.js -->
+    <div class="backstage" id="backstage" role="dialog" aria-modal="true" aria-label="File" hidden></div>
+  </div>
+</body>
+</html>

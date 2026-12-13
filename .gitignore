@@ -1,0 +1,25 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Archives & snapshots (e.g. opal.zip, opal-002.zip)
+*.zip
+*.tar.gz
+*.7z
+
+# Internal / agent / handover docs
+CLAUDE.md
+HANDOVER.md
+PROJECT_STATE.md
+ARCHITECTURE.md
+DEPENDENCIES.md
+CHANGELOG.md
+docs/
+
+# Old lowercase readme (collides with README.md on Windows/macOS)
+readme.md
+
+# OS / editor / logs
+.DS_Store
+Thumbs.db
+*.log

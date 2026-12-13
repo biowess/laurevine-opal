@@ -1,0 +1,74 @@
+/* About pane, the sweep into its colours, and the legal sheets. */
+@font-face { font-family: 'Fraunces'; font-weight: 100 900; font-display: block; src: url('../fonts/Fraunces.ttf') format('truetype'); }
+@font-face { font-family: 'Fraunces'; font-style: italic; font-weight: 100 900; font-display: block; src: url('../fonts/Fraunces-Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 200 800; font-display: block; src: url('../fonts/BricolageGrotesque.ttf') format('truetype'); }
+
+/* The default theme (tokens.css) is scoped here; these pick its text colour back up. */
+.backstage[data-brand], :root[data-backstage='true']:has(.backstage[data-brand]) .titlebar, .dlg.legal { color: var(--text); }
+
+/* The sweep starts on the click: no element transitions to wait on, the fastest part of the curve first, and the feather already on screen in the first frame.
+   Entering runs from the page towards the rail; leaving runs from the rail outwards. Each has its own keyframes, since `reverse` would flip the curve too. */
+:root[data-wash] *, :root[data-wash] *::before, :root[data-wash] *::after { transition: none !important; }
+:root[data-wash]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+:root[data-wash]::view-transition-new(root) { mix-blend-mode: normal; animation: wash-in .7s cubic-bezier(.2, .7, .2, 1) both; mask: linear-gradient(to left, #000 40%, #0000 60%) 0 0 / 250% 100% no-repeat; }
+:root[data-wash='out']::view-transition-new(root) { animation-name: wash-out; mask-image: linear-gradient(to right, #000 40%, #0000 60%); }
+@keyframes wash-in { from { mask-position: 14% 0; } to { mask-position: 100% 0; } }
+@keyframes wash-out { from { mask-position: 86% 0; } to { mask-position: 0% 0; } }
+
+.backstage[data-brand] .bs-topbar { background: var(--bg-app); border-color: transparent; }
+.bs-pane:has(.opal-about) { padding: 0; }
+.bs-pane__in:has(> .opal-about) { height: 100%; max-width: none; align-items: stretch; }
+/* .opal-about, not .about: dialogs.css already owns that name. */
+.opal-about { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(360px, 1fr) minmax(0, .82fr); gap: 16px; container-type: size; font-family: 'Bricolage Grotesque', sans-serif; }
+.opal-about p, .opal-about h1, .opal-about dl, .opal-about dd, .opal-about figure { margin: 0; }
+.about__text { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-height: 0; overflow: auto; padding: 3cqh 40px 32px 48px; }
+.about__logo { display: block; height: 52px; margin-left: -3px; }
+.about__logo--dark, :root[data-theme='dark'] .about__logo--light { display: none; }
+:root[data-theme='dark'] .about__logo--dark { display: block; }
+.about__headline { max-width: 13em; font: 340 clamp(28px, min(3.8cqw, 7cqh), 46px)/1.08 'Fraunces', Georgia, serif; letter-spacing: -.02em; text-wrap: balance; color: color-mix(in srgb, var(--text) 84%, var(--bg-app)); font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; }
+.about__lede { max-width: 38ch; margin-top: 14px !important; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
+.about__chapters { max-width: 440px; }
+.about__chapters div { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; gap: 12px; padding: 1.2cqh 0; }
+.about__chapters dt { font: italic 400 19px/1.3 'Fraunces', Georgia, serif; color: var(--text-accent); }
+.about__chapters dd { line-height: 1.55; color: var(--text-soft); }
+.about__colophon { margin-top: 14px !important; font-size: 12px; line-height: 1.6; color: var(--text-soft); }
+/* The photo is a disc sitting bottom-right, as wide as the column allows (and never taller than the pane). */
+.opal-about .about__plate { display: flex; align-items: flex-end; justify-content: flex-end; min-height: 0; margin: 0 var(--sp-5) 32px 0; } /* 32px: the text column's bottom padding, so the mark can share the colophon's baseline */
+.about__disc { position: relative; flex: none; width: min(100%, 100cqh - 56px); aspect-ratio: 1; }
+.about__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 28px 48px -28px rgb(90 30 0 / .5); filter: saturate(.86) contrast(.92) brightness(1.03); }
+:root[data-theme='dark'] .about__photo { filter: saturate(.8) brightness(.8); }
+/* The mark sits in the corner the disc leaves free, flush with its right edge, its foot on the colophon's baseline. The artwork is white: ink in the light theme. */
+.about__maker { position: absolute; right: 0; bottom: 5px; height: 10%; filter: brightness(0); opacity: .9; }
+:root[data-theme='dark'] .about__maker { filter: none; }
+@container (max-height: 540px) { .about__chapters { display: none; } }
+@container (max-width: 680px) {
+  .about__text, .about__plate { grid-column: 1 / -1; }
+  .opal-about .about__plate { height: 200px; justify-content: center; margin-left: var(--sp-5); }
+  .about__disc { width: auto; height: 100%; }
+  .about__text { overflow: visible; }
+}
+
+/* Legal sheets: the standard dialog head and foot (dialogs.css); only the reading area is its own. */
+.dlg.legal { width: min(780px, 100%); height: 100%; }
+.legal .dlg__body { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.legal .field { flex: 1; min-height: 0; }
+.legal .md-doc { flex: 1; min-height: 0; max-height: none; border: 0; border-radius: 0; background: transparent; padding: var(--sp-5) var(--sp-4) var(--sp-7); font: 400 var(--fs-md)/1.7 'Bricolage Grotesque', var(--font-ui); }
+.legal .md-doc > * { max-width: 72ch; }
+.legal .md-doc > :is(.md-table-wrap, .md-code, .legal-doc__plain) { max-width: none; }
+.legal .md-doc > * + * { margin-top: var(--sp-4); }
+.legal strong { font-weight: 600; }
+.legal :is(.md-h1, .md-h2, .md-h3, .md-h4) { font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -.01em; text-wrap: balance; }
+.legal .md-h1 { font-size: 28px; padding-bottom: var(--sp-4); }
+.legal .md-doc > .md-h2 { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: var(--border); font-size: 22px; }
+.legal .md-doc > .md-h3 { margin-top: var(--sp-5); font-size: 18px; }
+.legal .md-list { padding-left: var(--sp-5); gap: var(--sp-2); }
+.legal .md-list li::marker { color: var(--text-accent); }
+.legal .md-quote { padding: var(--sp-3) var(--sp-4); }
+.legal .md-hr { margin: var(--sp-5) 0; }
+.legal .md-inline-code { font-size: .86em; }
+.legal .md-code { padding: var(--sp-4); background: var(--bg-app); line-height: 1.65; }
+.legal .md-table { min-width: 720px; line-height: 1.55; }
+.legal .md-table :is(th, td) { padding: var(--sp-3) var(--sp-4); }
+.legal .md-table th { font-size: var(--fs-2xs); letter-spacing: .07em; text-transform: uppercase; color: var(--text-soft); }
+.legal .md-table td:first-child { min-width: 11em; font-weight: 600; }
+.legal .legal-doc__plain { font: inherit; white-space: pre-wrap; margin: 0; }

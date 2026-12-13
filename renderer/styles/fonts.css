@@ -1,0 +1,50 @@
+/* Spline Sans (SIL OFL 1.1, see fonts/OFL.txt). One variable file, weights 300-700, upright only: italic text is browser-synthesized. */
+@font-face {
+  font-family: 'Spline Sans';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: block;
+  src: url('../fonts/SplineSans-VariableFont_wght.ttf') format('truetype');
+}
+
+/* Document fonts for overlays and watermarks. Keep in step with shared/fonts.js; licences sit beside each font. */
+@font-face { font-family: 'TeX Gyre Heros'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/tex-gyre-heros/texgyreheros-regular.otf') format('opentype'); }
+@font-face { font-family: 'TeX Gyre Heros'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/tex-gyre-heros/texgyreheros-bold.otf') format('opentype'); }
+@font-face { font-family: 'TeX Gyre Heros'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/tex-gyre-heros/texgyreheros-italic.otf') format('opentype'); }
+@font-face { font-family: 'TeX Gyre Heros'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/tex-gyre-heros/texgyreheros-bolditalic.otf') format('opentype'); }
+@font-face { font-family: 'TeX Gyre Termes'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/tex-gyre-termes/texgyretermes-regular.ttf') format('truetype'); }
+@font-face { font-family: 'TeX Gyre Termes'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/tex-gyre-termes/texgyretermes-bold.ttf') format('truetype'); }
+@font-face { font-family: 'TeX Gyre Termes'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/tex-gyre-termes/texgyretermes-italic.ttf') format('truetype'); }
+@font-face { font-family: 'TeX Gyre Termes'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/tex-gyre-termes/texgyretermes-bolditalic.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/inter/Inter-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/inter/Inter-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/inter/Inter-Italic-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Inter'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/inter/Inter-Italic-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Lato'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/lato/Lato-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Lato'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/lato/Lato-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Lato'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/lato/Lato-Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Lato'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/lato/Lato-BoldItalic.ttf') format('truetype'); }
+@font-face { font-family: 'EB Garamond'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/eb-garamond/EBGaramond-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'EB Garamond'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/eb-garamond/EBGaramond-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'EB Garamond'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/eb-garamond/EBGaramond-Italic-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'EB Garamond'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/eb-garamond/EBGaramond-Italic-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/playfair-display/PlayfairDisplay-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/playfair-display/PlayfairDisplay-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/playfair-display/PlayfairDisplay-Italic-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Playfair Display'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/playfair-display/PlayfairDisplay-Italic-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/jetbrains-mono/JetBrainsMono-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/jetbrains-mono/JetBrainsMono-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/jetbrains-mono/JetBrainsMono-Italic-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/jetbrains-mono/JetBrainsMono-Italic-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'OpenDyslexic'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/open-dyslexic/OpenDyslexic-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'OpenDyslexic'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/open-dyslexic/OpenDyslexic-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'OpenDyslexic'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/open-dyslexic/OpenDyslexic-Italic.ttf') format('truetype'); }
+@font-face { font-family: 'OpenDyslexic'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/open-dyslexic/OpenDyslexic-BoldItalic.ttf') format('truetype'); }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/noto-sans-arabic/NotoSansArabic-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/noto-sans-arabic/NotoSansArabic-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/noto-sans-arabic/NotoSansArabic-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Noto Sans Arabic'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/noto-sans-arabic/NotoSansArabic-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Amiri'; font-weight: 400; font-style: normal; font-display: block; src: url('../fonts/amiri/Amiri-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Amiri'; font-weight: 700; font-style: normal; font-display: block; src: url('../fonts/amiri/Amiri-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Amiri'; font-weight: 400; font-style: italic; font-display: block; src: url('../fonts/amiri/Amiri-Italic.ttf') format('truetype'); }
+@font-face { font-family: 'Amiri'; font-weight: 700; font-style: italic; font-display: block; src: url('../fonts/amiri/Amiri-BoldItalic.ttf') format('truetype'); }

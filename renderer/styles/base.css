@@ -1,0 +1,144 @@
+/* Reset, element defaults and small shared primitives. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+
+body {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-ui);
+  color: var(--text);
+  background: var(--bg-app);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: auto;
+  user-select: none;
+  cursor: default;
+}
+
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: default; }
+button:disabled { cursor: not-allowed; }
+[hidden] { display: none !important; }
+img { -webkit-user-drag: none; }
+h1, h2, h3 { text-wrap: balance; }
+.hint, .empty-state__text, .bs-lede { text-wrap: pretty; }
+::selection { background: var(--accent-soft); color: var(--opal-ink); }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+
+.workspace__canvas, .sidebar__panel, .bs-pane, .bs-nav, .dlg__body, .dlg__nav, .dlg-list, .cmd-list, .ribbon__groups, .md-doc, .wspane__body, .wsbody {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border: 2px solid transparent; background-clip: content-box; border-radius: var(--radius); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-soft); background-clip: content-box; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Lucide icon (see ui/icons.js) */
+.ic { display: block; width: var(--icon-md); height: var(--icon-md); flex: none; stroke-width: 1.75; }
+.ic--sm { width: var(--icon-sm); height: var(--icon-sm); }
+.ic--lg { width: var(--icon-lg); height: var(--icon-lg); stroke-width: 1.6; }
+
+/* Icon-only button used in the title bar and, later, toolbars */
+.icon-btn {
+  display: inline-grid; place-items: center;
+  width: 30px; height: var(--control-h);
+  border: 1px solid transparent; border-radius: var(--radius);
+  color: var(--text);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.icon-btn:hover:not(:disabled) { background: var(--bg-hover); }
+.icon-btn:active:not(:disabled) { background: var(--bg-pressed); }
+.icon-btn:disabled { opacity: 0.38; }
+.icon-btn[aria-pressed='true'] { background: var(--bg-selected); border-color: var(--line-selected); color: var(--text-accent); }
+
+/* Buttons and fields (backstage, dialogs later) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); height: var(--control-h); padding: 0 var(--sp-4);
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-surface); color: var(--text);
+  line-height: 1; white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.btn:hover:not(:disabled) { background: var(--bg-hover); }
+.btn:active:not(:disabled) { background: var(--bg-pressed); }
+.btn:disabled { opacity: 0.38; }
+.btn--primary, .btn[aria-pressed='true'] { background: var(--bg-selected); border-color: var(--line-selected); color: var(--text-accent); font-weight: var(--fw-semibold); }
+.btn--primary:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-selected); }
+.seg { display: inline-flex; gap: var(--sp-1); }
+.input { height: var(--control-h); padding: 0 var(--sp-2); border: 1px solid var(--line-control); border-radius: var(--radius); background: var(--bg-surface); user-select: text; }
+.input:hover:not(:disabled):not([readonly]) { border-color: var(--text-soft); }
+.input:focus-visible { border-color: var(--focus-ring); }
+.input:disabled, .input[readonly] { background: var(--bg-app); color: var(--text-soft); }
+.input--area { height: auto; padding: var(--sp-2); resize: vertical; line-height: var(--lh-ui); }
+.hint { max-width: 62ch; }
+
+/* Dropdowns: customizable select (Chromium 135+, so Electron) draws the open list with the app's own tokens.
+   Engines without support fall back to the native list. */
+select, ::picker(select) { appearance: base-select; }
+select {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--sp-2);
+  min-height: var(--control-h); padding: 0 var(--sp-2); line-height: 1; text-align: left; white-space: nowrap; overflow: hidden; min-width: 0; cursor: pointer;
+}
+selectedcontent { display: inline-flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: var(--lh-ui); }
+selectedcontent:not(:has(*)) { display: block; } /* plain-text choices (file names): a block, so text-overflow draws the ellipsis and the chevron below is never pushed out */
+select::picker-icon {
+  content: ''; flex: none; width: 12px; height: 12px; background: var(--text-soft);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: rotate var(--dur-fast) var(--ease-out);
+}
+select:open::picker-icon { rotate: 180deg; }
+select.input { border-color: var(--line-strong); }
+select.input:hover:not(:disabled) { border-color: var(--line-control); }
+select:disabled { cursor: not-allowed; }
+::picker(select) {
+  min-width: max(anchor-size(width), 148px); max-width: 380px; max-height: 280px; margin-top: 3px; padding: var(--sp-1);
+  background: var(--bg-surface); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+  font-family: var(--font-ui); font-size: var(--fs-sm); line-height: var(--lh-ui);
+  opacity: 0; transition: opacity var(--dur-base) var(--ease-out), display var(--dur-base) allow-discrete, overlay var(--dur-base) allow-discrete;
+}
+::picker(select):popover-open { opacity: 1; }
+@starting-style { ::picker(select):popover-open { opacity: 0; } }
+option { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--control-h); padding: 4px var(--sp-2); line-height: 1.2; border-radius: var(--radius); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+option:hover, option:focus-visible { background: var(--bg-hover); outline: 0; }
+option:checked { background: var(--bg-selected); color: var(--text-accent); font-weight: var(--fw-semibold); }
+option::checkmark { order: 1; margin-left: auto; padding-left: var(--sp-2); font-size: var(--fs-xs); line-height: 1; }
+option:disabled { opacity: 0.38; cursor: not-allowed; }
+.swatch-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c, transparent); border: 1px solid var(--line-strong); }
+
+/* Scroll containers keep their scroll chaining to themselves */
+.workspace__canvas, .sidebar__panel, .bs-pane, .dlg__body { overscroll-behavior: contain; }
+
+/* Windows high-contrast mode: keep focus and selection visible with system colors */
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  .rbtn[aria-pressed='true'], .icon-btn[aria-pressed='true'], .btn[aria-pressed='true'], .bs-item[aria-current='page'], .doctab.is-active { border-color: Highlight; }
+}
+
+/* Theme switch: cross-fade the window (see app/theme.js) and pause element transitions while it runs */
+.theme-switching *, .theme-switching *::before, .theme-switching *::after { transition: none !important; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-slow); animation-timing-function: var(--ease-in-out); }
+
+/* Workspace / Reading mode / Book view switch (crossfade in core/motion.js): the two frames only trade opacity. The group never moves or resizes, and both frames share one curve,
+   so with the pair's plus-lighter blend the total stays at full brightness the whole way: no dip, no flash. Nothing here matches descendants, so starting it costs no page-wide restyle. */
+:root[data-view-fade]::view-transition-group(root) { animation: none; }
+:root[data-view-fade]::view-transition-old(root), :root[data-view-fade]::view-transition-new(root) { animation-duration: var(--view-fade); animation-timing-function: var(--ease-fade); }
+
+/* One steady layer per button that springs (core/motion.js): its text is drawn the same before, during and after, so it never jumps ~1px. */
+:is(button, [role='button'], [role='tab']):not(.window-controls__btn, .atool .icon-btn) { will-change: scale; }
+
+/* Tooltip (ui/tooltip.js), in place of the native title bubble. */
+.tip {
+  position: fixed; inset: auto; margin: 0; width: max-content; max-width: min(320px, calc(100vw - 12px)); overflow: hidden;
+  padding: 5px 9px; pointer-events: none; white-space: pre-line; overflow-wrap: anywhere;
+  font: var(--fw-regular) var(--fs-xs)/1.35 var(--font-tip); letter-spacing: 0.01em;
+  color: var(--tip-text); background: var(--tip-bg); border: 1px solid var(--tip-frame); border-radius: var(--radius); box-shadow: var(--tip-shadow);
+}
+.tip:popover-open { display: flex; align-items: baseline; gap: var(--sp-3); animation: tip-in var(--dur-fast) var(--ease-out); }
+.tip__key { flex: none; font: inherit; font-size: var(--fs-2xs); color: var(--tip-soft); white-space: nowrap; }
+@keyframes tip-in { from { opacity: 0; } }

@@ -1,0 +1,282 @@
+/* Reader workspace: rendered and simulated PDF pages, page layouts and the floating annotation toolbar. */
+
+.pages { --zoom: 1; display: flex; flex: none; align-items: center; min-width: max-content; gap: var(--sp-5); margin: auto; } /* min-width: the box is never narrower than its widest page, so align-items centres narrower (landscape) pages without clipping the overflow */
+.pages[data-layout='continuous'] { flex-direction: column; }
+.pages[data-layout='spread'] { gap: var(--sp-6); }
+.pages[data-layout='spread'][data-dir='rtl'] { flex-direction: row-reverse; } /* DOM order stays ascending; only the arrangement mirrors */
+.workspace__canvas[data-tool='hand'] { cursor: grab; }
+.workspace__canvas.is-panning, .workspace__canvas.is-panning * { cursor: grabbing !important; }
+.workspace__canvas:not([data-tool='select']):not([data-tool='hand']) .page { cursor: crosshair; }
+
+/* ---------- Annotation toolbar ---------- */
+.atool {
+  position: absolute; top: var(--sp-2); left: 0; right: 0; margin: 0 auto; width: max-content; z-index: var(--z-sidebar); /* auto margins, not translateX(-50%): the bar lands on whole pixels, so the icons stay crisp and still */
+  display: flex; max-width: calc(100% - var(--sp-4)); padding: 3px; overflow-x: auto; scrollbar-width: none; /* a scrollbar would push the icons */
+  background: var(--bg-surface); border: var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+}
+/* The track clips the pill's spring overshoot so it can neither widen the scroll area nor leave the bar */
+.atool__track { position: relative; display: flex; flex: none; align-items: center; gap: 2px; overflow: clip; overflow-clip-margin: 3px; }
+.atool .icon-btn { flex: none; width: 28px; position: relative; }
+.atool__pill {
+  position: absolute; top: 0; left: 0; width: 28px; height: var(--control-h); pointer-events: none; will-change: translate, transform; /* stays on its own layer, so the icons are not re-rasterised when a move starts or ends */
+  background: var(--bg-selected); border: 1px solid var(--line-selected); border-radius: var(--radius);
+  transition: translate var(--dur-spring) var(--ease-spring);
+}
+.atool .icon-btn[aria-pressed='true'] { background: transparent; border-color: transparent; }
+@media (forced-colors: active) { .atool__pill { border-color: Highlight; } }
+.atool__sep { flex: none; width: 1px; height: 18px; margin: 0 var(--sp-1); background: var(--line); }
+
+/* ---------- Simulated page (612 x 792 pt, always white paper) ---------- */
+.page {
+  position: relative; flex: none; zoom: var(--zoom, 1); width: var(--page-w); height: var(--page-h); padding: 56px; overflow: hidden;
+  background: var(--bg-page); color: var(--page-ink); font: 10.5px/1.5 var(--font-page); box-shadow: var(--shadow-pop);
+}
+.page__run {
+  display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid var(--page-rule);
+  font: var(--fw-medium) 8px/1 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--page-soft);
+}
+.page__foot {
+  position: absolute; left: 56px; right: 56px; bottom: 30px; display: flex; justify-content: space-between; padding-top: 6px;
+  border-top: 1px solid var(--page-rule); font: var(--fw-medium) 8px/1 var(--font-ui); color: var(--page-soft);
+}
+.pg-kicker { margin: 22px 0 0; font: var(--fw-semibold) 8.5px/1 var(--font-ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--page-accent); }
+.pg-title { margin: 10px 0 8px; font: var(--fw-bold) 30px/1.1 var(--font-page); letter-spacing: -0.01em; }
+.pg-deck { margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--page-rule); font-size: 12.5px; line-height: 1.45; color: var(--page-soft); }
+.pg-h2 { margin: 22px 0 10px; font: var(--fw-bold) 15px/1.2 var(--font-page); }
+.pg-cols { columns: 2; column-gap: 24px; text-align: justify; hyphens: auto; }
+.pg-cols p { margin: 0 0 8px; }
+.pg-hl { background: color-mix(in srgb, var(--mark-yellow) 70%, transparent); color: inherit; padding: 0 1px; }
+.pg-ul { text-decoration: underline 2px var(--mark-blue); text-underline-offset: 2px; }
+.pg-note {
+  position: absolute; top: 176px; right: 20px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 2px;
+  background: var(--mark-yellow); border: 1px solid color-mix(in srgb, var(--mark-yellow) 55%, #000); color: var(--page-ink);
+}
+.pg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+.pg-fig { margin: 0; }
+.pg-bars { display: flex; align-items: flex-end; gap: 10px; height: 88px; padding: 0 4px; border-bottom: 1px solid var(--page-ink); }
+.pg-bars i { flex: 1; background: var(--accent-soft); }
+.pg-bars i:nth-child(1) { height: 52%; }
+.pg-bars i:nth-child(2) { height: 64%; }
+.pg-bars i:nth-child(3) { height: 78%; }
+.pg-bars i:nth-child(4) { height: 100%; background: var(--accent); }
+.pg-axis { display: flex; gap: 10px; padding: 3px 4px 0; font: var(--fw-medium) 7.5px/1 var(--font-ui); color: var(--page-soft); }
+.pg-axis span { flex: 1; text-align: center; }
+.pg-fig figcaption, .pg-table caption { margin-top: 6px; font: italic 8.5px/1.35 var(--font-page); color: var(--page-soft); text-align: left; }
+.pg-table { width: 100%; border-collapse: collapse; font: 9px/1.3 var(--font-ui); }
+.pg-table caption { caption-side: bottom; }
+.pg-table th { padding: 0 0 4px; border-bottom: 1px solid var(--page-ink); font-weight: var(--fw-semibold); text-align: left; color: var(--page-soft); }
+.pg-table td { padding: 4px 0; border-bottom: 1px solid var(--page-rule); }
+.pg-table th:not(:first-child), .pg-table td:not(:first-child) { text-align: right; }
+
+/* ---------- Rendered PDF page (PDF.js canvas; --pw/--ph are the page size in CSS px at 100%, set by page-renderer.js) ---------- */
+.page--pdf { width: var(--pw, var(--page-w)); height: var(--ph, var(--page-h)); padding: 0; overflow: visible; contain: layout style; content-visibility: auto; contain-intrinsic-size: var(--pw, var(--page-w)) var(--ph, var(--page-h)); }
+.page__canvas { display: block; width: 100%; height: 100%; overflow: hidden; contain: strict; transform: translateZ(0); }
+.page__text, .page__notes, .page__forms, .page__overlays { position: absolute; inset: 0; --scale-factor: 1; }
+.page__notes { pointer-events: none; } /* annotation overlay: above canvas and text layer, ignores the pointer itself so text selection and panning pass through. No z-index: a stacking context would stop highlights blending with the canvas */
+.page__forms { z-index: 2; pointer-events: none; } /* AcroForm widget overlay: only individual controls capture pointer events */
+.page__overlays { z-index: 3; pointer-events: none; } /* Opal text overlays: individual boxes capture pointer events */
+#canvas[data-tool="textbox"] .page { cursor: crosshair; }
+.olayer__box { position: absolute; box-sizing: border-box; pointer-events: auto; transform-origin: center center; cursor: move; } /* selection is an outline, so the text never moves when a box is selected */
+.olayer__box:hover { outline: 1px dashed rgb(59 130 246 / 0.5); }
+.olayer__box.is-selected, .olayer__box.is-editing { outline: 1.5px solid var(--accent); }
+.olayer__imgwrap { position: relative; width: 100%; height: 100%; overflow: hidden; transform-origin: center center; pointer-events: none; user-select: none; }
+.olayer__img { position: absolute; display: block; object-fit: fill; pointer-events: none; user-select: none; }
+.olayer__box.is-cropping { outline: calc(1.5px * var(--inv-zoom, 1)) solid var(--accent); z-index: 4; }
+.olayer__crop-ghost { position: absolute; opacity: 0.34; pointer-events: none; user-select: none; filter: grayscale(25%); }
+.olayer__crop-thirds {
+  position: absolute; inset: 0; pointer-events: none;
+  box-shadow: 0 0 0 calc(1px * var(--inv-zoom, 1)) var(--accent);
+  background:
+    linear-gradient(to right, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 0.72) 0 calc(33.33% + 0.5px), transparent 0 calc(66.67% - 0.5px), rgb(255 255 255 / 0.72) 0 calc(66.67% + 0.5px), transparent 0),
+    linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 0.72) 0 calc(33.33% + 0.5px), transparent 0 calc(66.67% - 0.5px), rgb(255 255 255 / 0.72) 0 calc(66.67% + 0.5px), transparent 0);
+}
+.olayer__handle--crop { background: var(--accent); border-color: #fff; border-radius: 2px; }
+.img-preview { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 8px; border: 1px dashed var(--border); border-radius: 6px; }
+.img-preview__thumb { max-width: 72px; max-height: 54px; object-fit: contain; border-radius: 4px; background: var(--bg-surface); }
+.olayer__content { width: 100%; height: 100%; padding: 2px 4px; box-sizing: border-box; white-space: pre-wrap; word-break: break-word; line-height: 1.25; overflow: hidden; user-select: none; }
+.olayer__content.is-placeholder { color: var(--page-soft); font-style: italic; }
+.olayer__editor { display: block; width: 100%; height: 100%; margin: 0; box-sizing: border-box; padding: 2px 4px; border: 0; outline: none; resize: none; overflow: hidden; word-break: break-word; background: transparent; line-height: 1.25; }
+.olayer__handle { position: absolute; width: calc(8px * var(--inv-zoom, 1)); height: calc(8px * var(--inv-zoom, 1)); background: var(--bg-surface); border: calc(1.5px * var(--inv-zoom, 1)) solid var(--accent); box-sizing: border-box; transform: translate(-50%, -50%); }
+.olayer__draw { position: absolute; box-sizing: border-box; pointer-events: none; border: 1.5px dashed var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.olayer__handle--nw { left: 0; top: 0; cursor: nwse-resize; }
+.olayer__handle--n { left: 50%; top: 0; cursor: ns-resize; }
+.olayer__handle--ne { left: 100%; top: 0; cursor: nesw-resize; }
+.olayer__handle--e { left: 100%; top: 50%; cursor: ew-resize; }
+.olayer__handle--se { left: 100%; top: 100%; cursor: nwse-resize; }
+.olayer__handle--s { left: 50%; top: 100%; cursor: ns-resize; }
+.olayer__handle--sw { left: 0; top: 100%; cursor: nesw-resize; }
+.olayer__handle--w { left: 0; top: 50%; cursor: ew-resize; }
+.olayer__box:focus, .olayer__box:focus-visible { outline: 0; } /* the selection border is the focus indicator; the box keeps focus so Delete reaches the layer */
+.olayer__handle::after { content: ''; position: absolute; inset: calc(-5px * var(--inv-zoom, 1)); } /* grab area larger than the 8 px square */
+.olayer__box--image .olayer__handle { width: calc(10px * var(--inv-zoom, 1)); height: calc(10px * var(--inv-zoom, 1)); border-radius: 50%; } /* images and signatures: round corner handles, aspect ratio locked */
+.olayer__rot, .olayer__act {
+  position: absolute; display: grid; place-items: center; box-sizing: border-box; width: calc(24px * var(--inv-zoom, 1)); height: calc(24px * var(--inv-zoom, 1));
+  border: calc(1.5px * var(--inv-zoom, 1)) solid var(--accent); border-radius: 50%; background: var(--bg-surface); color: var(--text-accent); box-shadow: 0 1px 3px rgb(0 0 0 / 0.22);
+}
+.olayer__rot .ic, .olayer__act .ic { width: calc(14px * var(--inv-zoom, 1)); height: calc(14px * var(--inv-zoom, 1)); pointer-events: none; }
+.olayer__rot { left: 50%; top: calc(-36px * var(--inv-zoom, 1)); transform: translateX(-50%); cursor: grab; } /* rotate handle above the top edge, joined to it by a stem */
+.olayer__rot:active { cursor: grabbing; }
+.olayer__rot::after { content: ''; position: absolute; left: 50%; top: 100%; width: calc(1.5px * var(--inv-zoom, 1)); height: calc(12px * var(--inv-zoom, 1)); background: var(--accent); transform: translateX(-50%); }
+.olayer__act { left: calc(100% + 12px * var(--inv-zoom, 1)); cursor: pointer; } /* beside the top right corner: delete, with replace under it */
+.olayer__act--del { top: calc(-12px * var(--inv-zoom, 1)); }
+.olayer__act--rep { top: calc(20px * var(--inv-zoom, 1)); }
+.olayer__act:hover { background: var(--bg-selected); }
+.olayer__act--del:hover { border-color: var(--danger); background: var(--bg-surface); color: var(--danger); }
+.flayer__field { position: absolute; box-sizing: border-box; pointer-events: auto; font-family: var(--font-ui); font-size: 11px; color: var(--page-ink); background: rgb(232 240 254 / 0.55); border: 1px solid rgb(59 130 246 / 0.55); border-radius: 2px; padding: 1px 3px; margin: 0; }
+.flayer__field:focus { outline: 2px solid var(--accent); outline-offset: 0; background: rgb(255 255 255 / 0.92); }
+.flayer__field[disabled] { opacity: 0.65; cursor: not-allowed; }
+.flayer__check, .flayer__radio { padding: 0; accent-color: var(--accent); cursor: pointer; }
+.flayer__field--unsupported { pointer-events: auto; background: rgb(148 163 184 / 0.18); border: 1px dashed rgb(100 116 139 / 0.55); cursor: not-allowed; }
+.form-bar { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 8px; padding: 5px 10px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 2px 8px rgb(0 0 0 / 0.14); font-size: 12px; color: var(--text); }
+.form-bar[hidden] { display: none; }
+.form-bar__text { white-space: nowrap; }
+.form-bar__btn { padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); background: var(--bg-surface); color: var(--text); font-size: 11.5px; cursor: pointer; }
+.form-bar__btn--primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.form-bar__btn:disabled { opacity: 0.6; cursor: wait; }
+
+/* ---------- Annotation overlay (features/annotations/annotation-layer.js). Layer units are CSS px at 100%; the page's CSS zoom scales them ---------- */
+.alayer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.alayer__a--blend { mix-blend-mode: multiply; } /* on the group, which also carries the opacity */
+.alayer__note-mark { fill-opacity: 0.22; transition: fill-opacity var(--dur-fast) var(--ease-out); }
+.alayer__a.is-hovered .alayer__note-mark, .alayer__a[aria-pressed='true'] .alayer__note-mark { fill-opacity: 0.42; }
+.alayer__note-line { stroke-width: 1.5; stroke-linecap: round; }
+.alayer__note-dot { stroke: rgb(0 0 0 / 0.45); stroke-width: 0.8; }
+.alayer__guide { stroke-width: 1; stroke-dasharray: 3 2; opacity: 0.85; pointer-events: none; }
+.page__margin { position: absolute; left: calc(100% + 8px * var(--inv-zoom, 1)); top: 0; bottom: 0; width: 0; z-index: 4; pointer-events: none; }
+.mcomment__row { position: absolute; left: 0; display: flex; align-items: center; gap: calc(4px * var(--inv-zoom, 1)); transform: translateY(-50%); pointer-events: auto; }
+.mcomment {
+  display: inline-grid; place-items: center; flex: none;
+  min-width: calc(20px * var(--inv-zoom, 1)); height: calc(20px * var(--inv-zoom, 1)); padding: 0 calc(4px * var(--inv-zoom, 1));
+  border-radius: calc(4px * var(--inv-zoom, 1)); background: var(--c, var(--mark-yellow));
+  border: calc(1px * var(--inv-zoom, 1)) solid rgb(0 0 0 / 0.22);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.18); cursor: pointer;
+  font-size: calc(11px * var(--inv-zoom, 1)); font-weight: var(--fw-bold); line-height: 1; font-variant-numeric: tabular-nums;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.mcomment .ic { width: calc(12px * var(--inv-zoom, 1)); height: calc(12px * var(--inv-zoom, 1)); }
+.mcomment:hover, .mcomment.is-hovered { transform: scale(1.1); box-shadow: 0 2px 6px rgb(0 0 0 / 0.25); }
+.mcomment.is-selected { box-shadow: 0 0 0 calc(2px * var(--inv-zoom, 1)) var(--bg-surface), 0 0 0 calc(3.5px * var(--inv-zoom, 1)) var(--accent); }
+.alayer__a { outline: none; }
+.alayer__a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.alayer__hit { fill: none; stroke: transparent; }
+.alayer__hit--area { fill: transparent; stroke: none; }
+.alayer__sel { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.alayer__h { fill: var(--bg-surface); stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+/* Only the Select tool lets shapes and handles take the pointer; every other tool (and the Hand pan) sees straight through. */
+.workspace__canvas[data-tool='select'] .alayer__hit { pointer-events: stroke; cursor: pointer; touch-action: none; }
+.workspace__canvas[data-tool='select'] .alayer__hit--area { pointer-events: all; cursor: move; }
+.workspace__canvas[data-tool='select'] .alayer__h { pointer-events: all; touch-action: none; }
+.alayer__h[data-handle='nw'], .alayer__h[data-handle='se'] { cursor: nwse-resize; }
+.alayer__h[data-handle='ne'], .alayer__h[data-handle='sw'] { cursor: nesw-resize; }
+.alayer__h[data-handle='n'], .alayer__h[data-handle='s'] { cursor: ns-resize; }
+.alayer__h[data-handle='e'], .alayer__h[data-handle='w'] { cursor: ew-resize; }
+.alayer__h[data-handle='tail'], .alayer__h[data-handle='head'] { cursor: crosshair; }
+/* Pen, Eraser and the shape tools (ink-tool.js, eraser-tool.js, shape-tools.js): the whole overlay takes the pointer so a drag draws or erases instead of selecting text or scrolling */
+.workspace__canvas:is([data-tool='pen'], [data-tool='eraser'], [data-tool='line'], [data-tool='arrow'], [data-tool='rect'], [data-tool='ellipse']) .alayer { pointer-events: all; cursor: crosshair; touch-action: none; user-select: none; }
+.alayer__ink { pointer-events: none; }
+.alayer__a--erase { opacity: 0.25; } /* a drawing the eraser has touched; removed on pointer-up */
+#canvas[data-tool='eraser'] :is(.page, .alayer) { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='white' stroke-width='4.5'%3E%3Cpath d='m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21'/%3E%3Cpath d='M22 21H7'/%3E%3Cpath d='m5 11 9 9'/%3E%3C/g%3E%3Cg stroke='black' stroke-width='2'%3E%3Cpath d='m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21'/%3E%3Cpath d='M22 21H7'/%3E%3Cpath d='m5 11 9 9'/%3E%3C/g%3E%3C/svg%3E") 5 19, crosshair; } /* eraser icon; the hotspot is its lower-left tip */
+
+/* PDF.js text layer: transparent spans over the canvas, positioned and sized by PDF.js (--font-height, --scale-x, --rotate, --min-font-size). */
+.page__text {
+  contain: strict; text-rendering: optimizeSpeed;
+  overflow: clip; line-height: 1; text-align: initial; text-size-adjust: none; forced-color-adjust: none; user-select: text; /* base.css disables selection */
+  --total-scale-factor: 1; --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+  --scale-round-x: 0.015625px; --scale-round-y: 0.015625px; /* PDF.js sizes the layer with round(); without these the size is dropped */
+}
+/* While the zoom changes (reader.js sets data-zooming) the layer skips style and layout: its glyph elements all depend on the page zoom, so each step would restyle thousands of them. */
+.pages[data-zooming] .page__text { content-visibility: hidden; }
+/* PDF.js lays text out unrotated; a page with /Rotate turns the whole layer onto the canvas. */
+.page__text:is([data-main-rotation='90'], [data-main-rotation='180'], [data-main-rotation='270']) { transform-origin: 0 0; }
+.page__text[data-main-rotation='90'] { transform: rotate(90deg) translateY(-100%); }
+.page__text[data-main-rotation='180'] { transform: rotate(180deg) translate(-100%, -100%); }
+.page__text[data-main-rotation='270'] { transform: rotate(270deg) translateX(-100%); }
+.page__text :is(span, br) { position: absolute; color: transparent; white-space: pre; cursor: text; transform-origin: 0 0; }
+.page__text span {
+  font-size: calc(var(--text-scale-factor) * var(--font-height, 0px));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(var(--min-font-size-inv));
+}
+/* color: the global ::selection rule would otherwise paint the fallback-font text over the page. */
+.page__text ::selection { color: transparent; background: color-mix(in srgb, var(--accent) 35%, transparent); }
+.page__text br::selection { background: transparent; } /* a positioned <br> has no place of its own and paints at the page corner */
+#canvas:is(.has-selection, .has-find) .page__text { mix-blend-mode: multiply; } /* Find matches and the selection tint the page behind its dark text, as text markup does; they paint on the same glyph-aligned spans */
+.workspace__canvas[data-tool='hand'] .page__text { user-select: none; pointer-events: none; } /* the hand pans instead of selecting */
+
+/* ---------- Search ---------- */
+::highlight(opal-find) { background-color: color-mix(in srgb, var(--mark-yellow) 70%, transparent); }
+::highlight(opal-find-current) { background-color: color-mix(in srgb, var(--accent) 60%, transparent); }
+.find {
+  position: absolute; right: calc(var(--sp-5) + 12px); bottom: var(--sp-4); z-index: var(--z-sidebar);
+  display: flex; align-items: center; gap: var(--sp-1); max-width: calc(100% - var(--sp-5)); padding: 3px;
+  background: var(--bg-surface); border: var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop);
+}
+.find { /* hinges up from the bottom edge like the status toast (shell.css): a damped spring in, a quicker tip back out */
+  visibility: hidden; pointer-events: none; opacity: 0; will-change: transform;
+  transform-origin: 50% 100%; transform: perspective(700px) translateY(calc(100% + var(--sp-4))) rotateX(-65deg) scale(0.9);
+  transition: transform 300ms cubic-bezier(0.5, 0, 0.9, 0.4), opacity 240ms ease-in 60ms, box-shadow 300ms ease-in, visibility 0s linear 300ms;
+}
+.find.is-on {
+  visibility: visible; pointer-events: auto; opacity: 1;
+  transform: perspective(700px) translateY(0) rotateX(0deg) scale(1);
+  transition: transform 720ms var(--ease-spring), opacity 160ms ease-out, box-shadow 720ms var(--ease-out), visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) { .find, .find.is-on { transform: none; transition: none; } }
+:root[data-reduce-motion='true'] .find { transform: none; transition: none; }
+.find__input { flex: none; width: 200px; }
+.find__count { min-width: 7em; max-width: 22em; padding: 0 var(--sp-1); font-size: var(--fs-xs); line-height: 1.3; color: var(--text-soft); }
+.find .icon-btn { flex: none; width: 28px; will-change: scale; } /* each button keeps one steady layer, so its icon is drawn the same before, during and after the press spring (core/motion.js) and never jumps ~1px */
+.page--pdf[data-state='error']::after {
+  content: 'This page could not be rendered.'; position: absolute; inset: 0; display: grid; place-items: center; padding: var(--sp-4);
+  font: var(--fw-medium) 12px/1.4 var(--font-ui); color: var(--page-soft); text-align: center;
+}
+
+/* Left sidebar: real page thumbnails (features/reader/thumbnails.js) and attachment rows (attachments.js) */
+.thumb__page.thumb__page--pdf { position: relative; width: var(--tw, 132px); height: var(--th, 171px); background: var(--bg-page); }
+/* Reader text selection mirrored in the thumbnails (features/reader/select-all.js, thumbnails.js) */
+.thumb__page--pdf.is-text-sel::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 35%, transparent); mix-blend-mode: multiply; }
+/* Page selection in the Thumbnails panel (features/reader/thumb-selection.js): a ring and a check mark; the reading page keeps the filled cell */
+#panel-left { scroll-padding-top: var(--panel-head-h); scrollbar-gutter: stable; } /* focus stays clear of the sticky header; no sideways shift when the list grows */
+#panel-left .thumb { cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+#panel-left .thumb__page { transition: box-shadow var(--dur-fast) var(--ease-out); }
+#panel-left .thumb.is-selected:not(.is-current) { background: transparent; border-color: var(--line-strong); color: var(--text); }
+#panel-left .thumb.is-selected .thumb__page { box-shadow: 0 0 0 2px var(--accent); }
+#panel-left .thumb.is-selected .thumb__num::before { content: '\2713\00a0'; }
+.thumb__marks { position: absolute; inset: 0; mix-blend-mode: multiply; }
+.thumb__mark { position: absolute; background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.thumb__page--pdf[data-state='error'] { background: var(--bg-hover); }
+.thumb__canvas { display: block; width: 100%; height: 100%; animation: thumb-in var(--dur-base) var(--ease-out); }
+@keyframes thumb-in { from { opacity: 0; } }
+.list__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* ---------- Sticky note, text comment and callout (features/annotations/note-tools.js) ---------- */
+.alayer__txt { box-sizing: border-box; width: 100%; height: 100%; padding: 3px 5px; overflow: hidden; border: 0.75px solid rgb(0 0 0 / 0.45); color: var(--page-ink); font-family: var(--font-ui); line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; user-select: none; }
+.alayer__lead { fill: none; stroke: var(--page-ink); stroke-width: 1.2; }
+.alayer__tip { stroke: var(--page-ink); stroke-width: 0.75; }
+/* A click places the annotation, so the cursor is the thing being placed. Hotspots: the note's and comment's top-left corner, the callout's tail tip. */
+#canvas[data-tool='note'] { --place-cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cg%20stroke='white'%20stroke-width='4.5'%3E%3Cpath%20d='M4%203h11l5%205v13H4Z'/%3E%3Cpath%20d='M15%203v5h5'/%3E%3Cpath%20d='M8%2013h8'/%3E%3Cpath%20d='M8%2017h5'/%3E%3C/g%3E%3Cg%20stroke='black'%20stroke-width='2'%3E%3Cpath%20d='M4%203h11l5%205v13H4Z'/%3E%3Cpath%20d='M15%203v5h5'/%3E%3Cpath%20d='M8%2013h8'/%3E%3Cpath%20d='M8%2017h5'/%3E%3C/g%3E%3C/svg%3E") 4 3, crosshair; }
+#canvas[data-tool='comment'] { --place-cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cg%20stroke='white'%20stroke-width='4.5'%3E%3Cpath%20d='M4%204h16v12H9l-4%204v-4H4Z'/%3E%3Cpath%20d='M8%208h8'/%3E%3Cpath%20d='M8%2011.5h5'/%3E%3C/g%3E%3Cg%20stroke='black'%20stroke-width='2'%3E%3Cpath%20d='M4%204h16v12H9l-4%204v-4H4Z'/%3E%3Cpath%20d='M8%208h8'/%3E%3Cpath%20d='M8%2011.5h5'/%3E%3C/g%3E%3C/svg%3E") 4 4, crosshair; }
+#canvas[data-tool='callout'] { --place-cursor: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cg%20stroke='white'%20stroke-width='4.5'%3E%3Cpath%20d='M6%203h15v12H9.5L3%2021l3-7.5Z'/%3E%3Cpath%20d='M10%207h7'/%3E%3Cpath%20d='M10%2010.5h4'/%3E%3C/g%3E%3Cg%20stroke='black'%20stroke-width='2'%3E%3Cpath%20d='M6%203h15v12H9.5L3%2021l3-7.5Z'/%3E%3Cpath%20d='M10%207h7'/%3E%3Cpath%20d='M10%2010.5h4'/%3E%3C/g%3E%3C/svg%3E") 3 21, crosshair; }
+#canvas:is([data-tool='note'], [data-tool='comment'], [data-tool='callout']) :is(.page, .page__text span) { cursor: var(--place-cursor); }
+/* Editor popup: a child of #app positioned from the annotation's anchor, never inside the zoomed page element. */
+.nedit { position: fixed; z-index: var(--z-menu); display: flex; flex-direction: column; gap: var(--sp-2); box-sizing: border-box; width: 300px; max-width: calc(100vw - 16px); padding: var(--sp-3); background: var(--bg-surface); border: var(--border); border-top: 3px solid var(--c, var(--accent)); border-radius: var(--radius-lg); box-shadow: var(--shadow-pop); animation: cpick-in var(--dur-fast) var(--ease-out); }
+.nedit__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-xs); }
+.nedit__meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-soft); }
+.nedit__colors { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.nedit__swatch {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--c); border: 1px solid rgb(0 0 0 / 0.22); cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.nedit__swatch:hover { transform: scale(1.1); }
+.nedit__swatch[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3.5px var(--accent); }
+.nedit__custom { position: relative; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; margin-left: auto; transition: transform var(--dur-fast) var(--ease-out); }
+.nedit__custom:hover { transform: scale(1.12); }
+.nedit__custom:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.nedit__rainbow { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--c, conic-gradient(#f66, #fd5, #6d6, #5bf, #b6f, #f66)); }
+.nedit__custom.is-active .nedit__rainbow { box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 3.5px var(--accent); }
+.nedit__text { width: 100%; resize: vertical; }
+.nedit__hint { min-height: 1.3em; margin: 0; font-size: var(--fs-xs); line-height: 1.3; color: var(--text-soft); }
+.nedit__foot { display: flex; align-items: center; gap: var(--sp-1); }
+.nedit__gap { flex: 1; }

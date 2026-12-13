@@ -1,0 +1,27 @@
+/* Export Pages as Images (features/export/): one card per page range, output settings below, status and actions in the footer */
+.dlg--ie { width: min(560px, 100%); }
+.dlg--ie .dlg__body { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5); }
+.dlg--ie .dlg__body > * { flex: none; }
+.ie, .ie-cards, .ie-output { display: flex; flex-direction: column; }
+.ie { gap: var(--sp-4); }
+.ie-cards, .ie-output { gap: var(--sp-3); }
+
+.ie-card { display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); border: var(--border); border-radius: var(--radius-lg); }
+.ie-card__head { display: flex; align-items: center; gap: var(--sp-3); min-height: var(--control-h); }
+.ie-card__title { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-semibold); }
+.ie-card__meta { flex: 1; font-size: var(--fs-xs); color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.ie-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-4); }
+.ie .seg { gap: var(--sp-2); }
+.ie .input[aria-invalid='true'] { border-color: var(--danger); }
+.ie-error { margin: 0; font-size: var(--fs-xs); color: var(--danger); }
+
+.ie-add { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-3); }
+.ie-add .hint { margin: 0; font-size: var(--fs-xs); }
+.ie-output { padding-top: var(--sp-4); border-top: var(--border); }
+.ie-example { margin: 0; font-size: var(--fs-xs); overflow-wrap: anywhere; }
+.ie .file .btn { flex: none; }
+
+.dlg--ie .batch-progress { flex: none; border-radius: 0; }
+.dlg--ie .dlg__foot { padding: var(--sp-3) var(--sp-5); }
+.dlg--ie .dlg__foot .hint { flex: 1; min-width: 0; margin: 0; }
+.dlg--ie .dlg__foot .btn { flex: none; }

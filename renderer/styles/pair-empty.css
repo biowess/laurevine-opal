@@ -1,0 +1,25 @@
+/* Empty state shared by Research and Compare while fewer than two distinct PDFs are chosen. */
+.pair { margin: auto; display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); max-width: 520px; padding: var(--sp-6); text-align: center; color: var(--text-soft); }
+.pair__chip { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); color: var(--text-accent); }
+.pair__title { margin: 0; font-family: 'Fraunces', serif; font-size: var(--fs-2xl); font-weight: var(--fw-medium); letter-spacing: var(--tracking-tight); line-height: var(--lh-tight); color: var(--text); }
+.pair__text { margin: 0; max-width: 380px; font-size: var(--fs-sm); line-height: var(--lh-body); }
+.pair__slots { display: flex; align-items: stretch; gap: var(--sp-3); margin: var(--sp-2) 0 var(--sp-1); }
+.pair__link { align-self: center; display: grid; place-items: center; width: 28px; height: 28px; flex: none; border: var(--border); border-radius: 50%; background: var(--bg-surface); color: var(--text-soft); }
+
+.pair__slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-2); width: 168px; padding: var(--sp-4) var(--sp-3) var(--sp-3); border: 1px dashed var(--line-strong); border-radius: var(--radius-lg); background: transparent; color: var(--text-soft); font: inherit; transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.pair__slot.is-filled { border: var(--border); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--bg-surface); color: var(--text); box-shadow: var(--shadow-pop); }
+.pair__slot.is-open { cursor: pointer; }
+.pair__slot.is-open:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--text-accent); transform: translateY(-2px); }
+
+.pair__paper { display: flex; flex-direction: column; gap: 6px; width: 74px; height: 96px; padding: 14px 11px; border: var(--border); border-radius: var(--radius-sm); background: var(--bg-page); box-shadow: 0 1px 3px color-mix(in srgb, var(--text) 14%, transparent); }
+.pair__paper i { display: block; height: 3px; border-radius: 2px; background: var(--page-rule); }
+.pair__paper i:first-child { width: 55%; height: 4px; background: var(--page-accent); }
+.pair__paper i:nth-child(4) { width: 70%; }
+.pair__paper--empty { align-items: center; justify-content: center; border: 1px dashed var(--line-strong); background: transparent; box-shadow: none; color: inherit; }
+
+.pair__meta { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.pair__role { font-size: var(--fs-2xs); font-weight: var(--fw-semibold); letter-spacing: 0.08em; text-transform: uppercase; }
+.pair__name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); }
+.pair__slot.is-filled .pair__name { font-weight: var(--fw-medium); }
+.pair__ready { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); color: var(--success); }
+@media (prefers-reduced-motion: reduce) { .pair__slot.is-open:hover { transform: none; } }

@@ -1,0 +1,63 @@
+# Packaging config for electron-builder 26.18.1. Build each target on its own OS (npm run dist:win on Windows, npm run dist:linux on Linux).
+# No publishing, auto-update, signing credentials or secrets belong here.
+appId: com.biowess.laurevineopal   # keep in step with APP_ID in shared/constants.js
+productName: Laurevine Opal
+copyright: Copyright © Biowess
+publish: null
+npmRebuild: false
+asar: true
+asarUnpack:
+  - node_modules/sharp/**
+  - node_modules/@img/**
+directories:
+  output: dist
+
+# Explicit allow-list: the app, nothing else (no tools/, docs/, resources/ or *.md at the root).
+# Production dependencies from package.json are added automatically by electron-builder.
+files:
+  - package.json
+  - main/**
+  - preload/**
+  - shared/**
+  - renderer/**
+
+# Outside the asar archive (executables cannot run from inside it). Main resolves
+# <resources root>/bin/<tool>/<process.platform>-<process.arch>; resources root = process.resourcesPath when packaged, repo resources/ in dev.
+extraResources:
+  - { from: LICENSE.txt, to: legal/LICENSE.txt }
+  - { from: NOTICE, to: legal/NOTICE }
+  - { from: THIRD_PARTY_NOTICES.md, to: legal/THIRD_PARTY_NOTICES.md }
+  - { from: resources/bin/qpdf/LICENSE.txt, to: bin/qpdf/LICENSE.txt }
+  - { from: resources/bin/qpdf/NOTICE.md, to: bin/qpdf/NOTICE.md }
+  - { from: resources/bin/pdfcpu/LICENSE.txt, to: bin/pdfcpu/LICENSE.txt }
+
+# Supported targets: Windows x64 and Linux x64 (AppImage) only. Folder names follow process.platform-process.arch.
+win:
+  icon: build/icon.ico
+  target:
+    - { target: nsis, arch: [x64] }
+  # sharp's native packages for every other OS/CPU are dropped; @img/colour (plain JS) and sharp-win32-x64 stay.
+  files:
+    - '!node_modules/@img/sharp-*{linux,darwin,freebsd,webcontainers,wasm32,arm,ia32,ppc64,riscv64,s390x}*/**'
+  extraResources:
+    - { from: resources/bin/qpdf/win32-x64, to: bin/qpdf/win32-x64 }
+    - { from: resources/bin/pdfcpu/win32-x64, to: bin/pdfcpu/win32-x64 }
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: false
+  include: build/installer.nsh
+
+linux:
+  icon: build/icons
+  category: Office
+  syncDesktopName: true   # Linux links the running window to its launcher/icon through desktopName in package.json
+  target:
+    - { target: AppImage, arch: [x64] }
+  # Keeps only sharp-linux-x64 and sharp-libvips-linux-x64 (glibc); musl, other CPUs and other OSes are dropped.
+  files:
+    - '!node_modules/@img/sharp-*{win32,darwin,freebsd,webcontainers,wasm32,linuxmusl,arm,ia32,ppc64,riscv64,s390x}*/**'
+  extraResources:
+    - { from: resources/bin/qpdf/linux-x64, to: bin/qpdf/linux-x64 }
+    - { from: resources/bin/pdfcpu/linux-x64, to: bin/pdfcpu/linux-x64 }

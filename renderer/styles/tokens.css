@@ -1,0 +1,255 @@
+/* Laurevine Opal design tokens.
+   Layer 1: official palette (raw values, never used directly in components).
+   Layer 2: semantic roles (what components use), with a Night override.
+   Layer 3: type, space, size, radius, layer and motion scales. */
+
+/* Also scoped to About and its legal sheets, which always wear the default theme (app/backstage.js). */
+:root,
+.backstage[data-brand='opal'],
+.dlg.legal,
+:root[data-backstage='true']:has(.backstage[data-brand='opal']) .titlebar {
+  /* ---- 1. Official palette ---- */
+  --opal-orange: #F06D20;
+  --opal-orange-deep: #D95713;
+  --opal-orange-light: #FF8B42;
+  --opal-orange-warm: #F58A35;
+  --opal-orange-dark: #B94712;
+  --opal-orange-soft: #FFC08C;
+  --opal-paper: #FFF7F0;
+  --opal-paper-2: #FFEBDD;
+  --opal-ink: #2A1810;
+  --opal-ink-soft: #6E5648;
+  --opal-line: #EBD3C0;
+  --opal-night: #1C1410;
+  --opal-night-raised: #2B1F19;
+
+  /* ---- 2. Semantic roles (light) ---- */
+  color-scheme: light;
+  --bg-app: var(--opal-paper);                                   /* title bar, tab rows, sidebars */
+  --bg-surface: color-mix(in srgb, var(--opal-paper) 45%, #fff); /* ribbon, dialogs, menus */
+  --bg-workspace: var(--opal-paper-2);                           /* document canvas */
+  --bg-hover: var(--opal-paper-2);
+  --bg-pressed: color-mix(in srgb, var(--opal-paper-2) 70%, var(--opal-line));
+  --bg-selected: color-mix(in srgb, var(--opal-orange-soft) 38%, var(--opal-paper));
+  --bg-page: #fff;                                               /* rendered PDF page backdrop */
+
+  --text: var(--opal-ink);
+  --text-soft: var(--opal-ink-soft);
+  --text-on-accent: #fff;
+  --text-accent: #AE4210;                                        /* accent text: 4.5:1 on paper, surface and selected rows */
+
+  --line: var(--opal-line);
+  --line-strong: color-mix(in srgb, var(--opal-line) 70%, var(--opal-ink-soft));
+  --line-selected: var(--opal-orange-soft);
+  --line-control: #9A8272;                                       /* borders of inputs and selects: 3:1 against surfaces */
+
+  --file-bg: var(--opal-orange-dark);                            /* File tab: solid dark orange with light text */
+  --file-bg-hover: #A83E0E;
+  --file-bg-pressed: #94360B;
+  --file-text: #fff;
+
+  --accent: var(--opal-orange);
+  --accent-hover: var(--opal-orange-deep);
+  --accent-pressed: var(--opal-orange-dark);
+  --accent-soft: var(--opal-orange-soft);
+  --focus-ring: var(--opal-orange-deep);                         /* 3:1 on paper; the base orange is 2.9:1 */
+
+  --danger: #B3261E;
+  --success: #3F6B2B;
+  --warning: var(--opal-orange-deep);
+
+  /* Annotation colors and the simulated paper page (identical in Light and Night: a PDF page is always white) */
+  --mark-yellow: #FFE066;
+  --mark-green: #A5DC7B;
+  --mark-blue: #86CBF5;
+  --mark-pink: #F6A8C4;
+  --page-ink: #26211D;
+  --page-soft: #6B625B;
+  --page-rule: #DDD6CE;
+  --page-accent: var(--opal-orange-dark);
+
+  --shadow-pop: 0 6px 18px rgb(42 24 16 / 0.14), 0 1px 3px rgb(42 24 16 / 0.12);
+  --scrim: rgb(42 24 16 / 0.38);
+
+  /* ---- 3. Typography ---- */
+  --font-ui: 'Spline Sans', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-page: Georgia, 'Times New Roman', serif;                /* simulated PDF page body */
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Courier New', monospace;
+
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;   /* default interface size */
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+  --fs-heading: 22px; /* backstage and panel headings */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.2;
+  --lh-ui: 1.4;
+  --lh-body: 1.55;
+  --tracking-tight: -0.01em;
+  --tracking-ui: 0;
+
+  /* ---- Spacing (4px base) ---- */
+  --sp-0: 0;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* ---- Dimensions (derived from Loto's shell, see docs/LOTO-REFERENCE.md) ---- */
+  --titlebar-h: 40px;
+  --ribbon-tabs-h: 32px;
+  --ribbon-h: 112px;
+  --doc-tabs-h: 32px;
+  --panel-head-h: 36px;     /* sidebar panel, workspace pane and dialog headers */
+  --status-h: 36px;
+  --sidebar-rail-w: 40px;
+  --sidebar-left-w: 248px;
+  --sidebar-left-min: 188px;
+  --sidebar-left-max: 440px;
+  --sidebar-right-w: 288px;
+  --sidebar-right-min: 220px;
+  --sidebar-right-max: 460px;
+  --resizer-w: 5px;
+  --control-h: 28px;       /* standard button / input height */
+  --control-h-sm: 24px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  --window-control-w: 46px;
+  --mac-traffic-lights-w: 78px;
+  --backstage-nav-w: 224px;
+  --dialog-w: 440px;
+  --dialog-w-wide: 720px;
+  --page-w: 612px;          /* US Letter in points; the simulated page is drawn at this size */
+  --page-h: 792px;
+  --canvas-top: 56px;       /* clearance for the floating annotation toolbar */
+
+  /* ---- Borders and radii (deliberately small) ---- */
+  --border-w: 1px;
+  --border: var(--border-w) solid var(--line);
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-lg: 4px;
+
+  /* ---- Layers ---- */
+  --z-base: 0;
+  --z-sidebar: 2;
+  --z-ribbon: 3;
+  --z-tabs: 4;
+  --z-backstage: 60;
+  --z-menu: 80;
+  --z-dialog: 90;
+  --z-toast: 100;
+  --z-tooltip: 110;
+
+}
+
+:root {
+  /* ---- Tooltip: near-black with a light frame in both themes ---- */
+  --font-tip: 'TeX Gyre Heros', Arial, Helvetica, sans-serif;
+  --tip-bg: #120C09;
+  --tip-text: #FFF7F0;
+  --tip-soft: #C9B4A5;
+  --tip-frame: #E6D8CD;
+  --tip-shadow: 0 4px 14px rgb(0 0 0 / 0.28), 0 1px 3px rgb(0 0 0 / 0.3);
+
+  /* ---- Motion ---- */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+  --dur-spring: 560ms;
+  --ease-spring: linear(0, 0.037, 0.129, 0.253, 0.392, 0.531, 0.661, 0.775, 0.871, 0.947, 1.003, 1.043, 1.068, 1.08, 1.084, 1.08, 1.072, 1.062, 1.05, 1.038, 1.028, 1.018, 1.01, 1.004, 0.999, 0.996, 0.994, 0.993, 0.993, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 0.999, 0.999, 1, 1, 1, 1); /* damped spring, 8% overshoot */
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --view-fade: calc(var(--dur-slow) * 1.2); /* window crossfade length; 0 with the other motion tokens */
+  --ease-fade: cubic-bezier(0.25, 0.1, 0.25, 1); /* window crossfade: moving from the first frame, no jump to half opacity, a soft tail */
+}
+
+/* ---- Night ---- */
+:root[data-theme='dark'],
+:root[data-theme='dark'] .backstage[data-brand='opal'],
+:root[data-theme='dark'] .dlg.legal,
+:root[data-theme='dark'][data-backstage='true']:has(.backstage[data-brand='opal']) .titlebar {
+  color-scheme: dark;
+  --bg-app: var(--opal-night);
+  --bg-surface: var(--opal-night-raised);
+  --bg-workspace: color-mix(in srgb, var(--opal-night) 70%, #000);
+  --bg-hover: color-mix(in srgb, var(--opal-night-raised) 80%, var(--opal-orange-soft));
+  --bg-pressed: color-mix(in srgb, var(--opal-night-raised) 62%, var(--opal-orange-soft));
+  --bg-selected: color-mix(in srgb, var(--opal-night-raised) 78%, var(--opal-orange));
+  --bg-page: #fff;
+
+  --text: #F8ECE2;
+  --text-soft: #BDA595;
+  --text-accent: var(--opal-orange-light);
+
+  --line: #3F2F26;
+  --line-strong: #5A463A;
+  --line-selected: var(--opal-orange-dark);
+  --line-control: #86705F;
+
+  --file-bg: #B94712;
+  --file-bg-hover: #C24C13;
+  --file-bg-pressed: #A83E0E;
+  --file-text: #FFF7F0;
+  --accent-hover: var(--opal-orange-warm);
+  --accent-pressed: var(--opal-orange-light);
+  --focus-ring: var(--opal-orange-light);
+
+  --danger: #F2877F;
+  --success: #94C27B;
+  --warning: var(--opal-orange-light);
+
+  --shadow-pop: 0 6px 18px rgb(0 0 0 / 0.5), 0 1px 3px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-spring: 0ms; }
+}
+:root[data-reduce-motion='true'] {
+  --dur-fast: 0ms;
+  --dur-base: 0ms;
+  --dur-slow: 0ms;
+  --dur-spring: 0ms;
+}
+:root[data-reduce-motion='true'] *,
+:root[data-reduce-motion='true'] *::before,
+:root[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---- High contrast borders & focus ---- */
+:root[data-high-contrast='true'] {
+  --line: color-mix(in srgb, var(--text) 32%, var(--bg-surface));
+  --line-strong: color-mix(in srgb, var(--text) 55%, var(--bg-surface));
+  --line-control: color-mix(in srgb, var(--text) 65%, var(--bg-surface));
+  --focus-ring: var(--text);
+}
+
+/* ---- Document background & smooth scrolling ---- */
+:root[data-page-bg='neutral'] {
+  --bg-workspace: #E6E2DE;
+}
+:root[data-theme='dark'][data-page-bg='neutral'] {
+  --bg-workspace: #272523;
+}
+:root[data-page-bg='dark'] {
+  --bg-workspace: #1C1815;
+}
+:root[data-smooth-scroll='true'] .workspace__canvas {
+  scroll-behavior: smooth;
+}

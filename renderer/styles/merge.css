@@ -1,0 +1,46 @@
+/* Merge PDFs (features/organizer/merge-controller.js): documents on the left, resulting page sequence and output name on the right, on the Insert shell (.dlg--insert) */
+.dlg--mg .dlg__body { padding: var(--sp-4); }
+.mg, .mg .ins-col, .mg .ins-sec { gap: var(--sp-3); }
+.mg .input { width: 100%; min-width: 0; }
+.mg input[aria-invalid='true'] { border-color: var(--danger); }
+.mg .note { max-width: none; }
+
+.mg-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); }
+.mg-pick[hidden] { display: none; }
+.mg-pick .btn, .mg-browse { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-1); white-space: nowrap; }
+.mg-browse { width: 100%; border-style: dashed; }
+.mg-select { position: relative; padding-right: 28px; contain: inline-size; } /* one width: a long name ends in an ellipsis instead of widening the picker */
+.mg-select > button { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; overflow: hidden; cursor: inherit; }
+.mg-select::picker-icon { position: absolute; right: var(--sp-2); top: 50%; translate: 0 -50%; } /* out of the text flow, so the chevron is always drawn */
+.mg-list { display: flex; flex-direction: column; gap: var(--sp-2); max-height: 292px; overflow: auto; padding: 1px; }
+.mg-src { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: var(--bg-surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.mg-src:hover { border-color: var(--line-strong); }
+.mg-src.is-bad { border-color: var(--danger); }
+.mg-src__head { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.mg-src__n { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--bg-selected); color: var(--text-accent); font-size: var(--fs-2xs); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.mg-src__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-medium); }
+.mg-src__tools { display: inline-flex; flex: none; gap: 2px; }
+.mg-src__tools .icon-btn { width: 24px; height: var(--control-h-sm); }
+.mg-src__range { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: var(--sp-2); font-size: var(--fs-xs); color: var(--text-soft); }
+.mg-src__of { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mg-all { height: var(--control-h); padding: 0 var(--sp-2); font-size: var(--fs-xs); }
+.mg-err { margin: 0; font-size: var(--fs-xs); color: var(--danger); }
+
+.mg-sum { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.mg-seq { max-height: 224px; overflow: auto; background: var(--bg-app); border: var(--border); border-radius: var(--radius-lg); }
+.mg-seq .ins-empty { border: 0; background: transparent; }
+.mg-seq__row { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3); border-bottom: var(--border); font-size: var(--fs-sm); }
+.mg-seq__row:hover { background: var(--bg-hover); }
+.mg-seq > :last-child { border-bottom: 0; }
+.mg-seq__pos { color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.mg-seq__pg { color: var(--text-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mg-seq__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mg-name { display: flex; flex-direction: column; gap: var(--sp-1); }
+
+.mg-note { display: block; padding: 0; }
+.mg-note > summary { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); cursor: pointer; list-style: none; color: var(--text-soft); }
+.mg-note > summary::-webkit-details-marker { display: none; }
+.mg-note > summary span { flex: 1; min-width: 0; }
+.mg-note > summary em { flex: none; font-style: normal; color: var(--text-accent); text-decoration: underline; text-underline-offset: 2px; }
+.mg-note[open] > summary em { display: none; }
+.mg-note > p { margin: 0; padding: 0 var(--sp-3) var(--sp-2) calc(var(--sp-3) + var(--icon-sm) + var(--sp-2)); color: var(--text-soft); }
